@@ -1,14 +1,15 @@
-# Parking Violations Data Quality Pipeline
+# Parking Violations Data Cleaning
 
-This repository contains a PySpark notebook for cleaning and validating a parking violations dataset.
+This repository contains a PySpark notebook and dataset for a parking violations data cleaning project.
 
-## Contents
+## Repository Contents
 
 - `parking_violations_data_quality.ipynb`: main notebook with the full data quality workflow
+- `parking-violations.csv`: source dataset used in the notebook
 
-## What This Notebook Does
+## Project Summary
 
-The notebook builds a data cleaning pipeline around several data quality dimensions:
+The notebook applies a data quality pipeline to the parking violations dataset and documents both detection and correction steps. The workflow focuses on:
 
 - uniqueness constraints on `summons_number`
 - value constraints for dates, times, and vehicle year
@@ -17,11 +18,11 @@ The notebook builds a data cleaning pipeline around several data quality dimensi
 - outlier detection for `vehicle_year`
 - entity resolution for `plate_id` and `street_name`
 
-## Outputs
+## Main Outputs
 
 The notebook produces three main DataFrames:
 
-- `parking_df_cleaned`: cleaned version of the original dataset
+- `parking_df_cleaned`: cleaned version of the source dataset
 - `parking_df_required_element`: records with all required ticket elements present
 - `parking_df_county`: records with a non-empty `violation_county`
 
@@ -33,5 +34,6 @@ The notebook produces three main DataFrames:
 
 ## Notes
 
-- The notebook preserves all original rows unless a later derived dataset applies filtering.
-- Invalid or placeholder values are handled conservatively, typically by replacing them with `null` or flagging them for downstream analysis.
+- The notebook preserves the full dataset and applies conservative cleaning rules.
+- Invalid or placeholder values are typically replaced with `null`, while outliers are flagged when appropriate instead of being removed.
+- The dataset is included in this repository so the notebook can be rerun without changing the input path.
